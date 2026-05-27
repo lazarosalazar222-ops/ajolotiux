@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ajolote AR Escolar</title>
+
+    <!-- AFRAME -->
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+
+    <!-- AR.JS -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <!-- GESTOS -->
+    <script src="https://raw.githack.com/fcor/arjs-gestures/master/dist/gestures.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+<a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true;"
+    arjs="
+        trackingMethod: best;
+        sourceType: webcam;
+        debugUIEnabled: false;
+    "
+    gesture-detector>
+
+    <!-- ASSETS -->
+    <a-assets timeout="30000">
+
+        <!-- MODELO 3D -->
+        <a-asset-item
+            id="ajolote-model"
+            src="ajolote_proyecto.glb">
+        </a-asset-item>
+
+    </a-assets>
+
+    <!-- MARCADOR PERSONALIZADO -->
+    <!-- marker.patt se genera con la imagen del logo del ajolote -->
+    <a-marker
+        type="pattern"
+        url="marker.patt"
+        raycaster="objects: .clickable"
+        emitevents="true"
+        cursor="fuse: false; rayOrigin: mouse;">
+
+        <!-- LUZ AMBIENTE -->
+        <a-entity
+            light="type: ambient; intensity: 1.5">
+        </a-entity>
+
+        <!-- LUZ PRINCIPAL -->
+        <a-entity
+            light="type: directional; intensity: 1.2"
+            position="1 4 2">
+        </a-entity>
+
+        <!-- LUZ EXTRA -->
+        <a-entity
+            light="type: directional; intensity: 0.7"
+            position="-2 2 -2">
+        </a-entity>
+
+        <!-- TEXTO PRINCIPAL -->
+        <a-text
+            value="AXIUS"
+            position="0 1.8 0"
+            rotation="-90 0 0"
+            align="center"
+            color="white"
+            width="4">
+        </a-text>
+
+        <!-- TEXTO SECUNDARIO -->
+        <a-text
+            value="Mascota Escolar en Realidad Aumentada"
+            position="0 1.4 0"
+            rotation="-90 0 0"
+            align="center"
+            color="yellow"
+            width="5">
+        </a-text>
+
+        <!-- MODELO 3D -->
+        <a-entity
+            gltf-model="#ajolote-model"
+
+            position="0 0 0"
+
+            scale="1.5 1.5 1.5"
+
+            rotation="-90 0 0"
+
+            animation="property: rotation;
+                       to: -90 360 0;
+                       loop: true;
+                       dur: 12000;
+                       easing: linear"
+
+            class="clickable"
+
+            gesture-handler="
+                minScale: 0.25;
+                maxScale: 8">
+        </a-entity>
+
+    </a-marker>
+
+    <!-- CAMARA -->
+    <a-entity camera></a-entity>
+
+</a-scene>
+
+</body>
+
+</html>
